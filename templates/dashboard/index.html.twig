@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello DashboardController!{% endblock %}
+{% block title %}Dashboard{% endblock %}
 
 {% block body %}
 <style>
@@ -9,12 +9,14 @@
 </style>
 
 <div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/gyeop/projectsecurity/src/Controller/DashboardController.php</code></li>
-        <li>Your template at <code>C:/Users/gyeop/projectsecurity/templates/dashboard/index.html.twig</code></li>
-    </ul>
+    <h1>Welcome to the Dashboard!</h1>
+    
+    {% if is_granted('ROLE_ADMIN') %}
+        <p><strong>You are logged in as Admin. You have full access.</strong></p>
+    {% elseif is_granted('ROLE_USER') %}
+        <p><strong>You are logged in as Regular User. Limited access granted.</strong></p>
+    {% endif %}
+    
+    <p>Logged in as: <strong>{{ app.user.userIdentifier }}</strong></p>
 </div>
 {% endblock %}
